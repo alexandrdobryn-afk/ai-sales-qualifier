@@ -72,7 +72,7 @@ The LLM proposes extracted data and a decision, but the final decision is enforc
 ```bash
 npm install
 cp .env.local.example .env.local
-# Add GEMINI_API_KEY to .env.local
+# Add GEMINI_API_KEY and DEMO_PASSWORD to .env.local
 npm run dev
 ```
 
@@ -176,7 +176,22 @@ npm run eval
 
 ## Public Demo Protection
 
-The API includes basic per-IP rate limiting:
+The demo is protected by a password gate and basic per-IP rate limiting.
+
+Set the password locally in `.env.local` and in Vercel environment variables:
+
+```txt
+DEMO_PASSWORD=your_demo_password_here
+```
+
+After login, the app stores an HTTP-only cookie and unlocks:
+
+- `/chat`
+- `/eval`
+- `/learning`
+- protected API routes
+
+The API also includes basic per-IP rate limiting:
 
 - `/api/qualify`: 20 requests per hour
 - `/api/eval`: 3 runs per hour
@@ -190,7 +205,13 @@ Important: the current limiter is in-memory. On Vercel serverless deployments it
 
 1. Push the project to GitHub.
 2. Import the GitHub repository in Vercel.
-3. Add the environment variable `GEMINI_API_KEY` in Vercel Project Settings.
+3. Add environment variables in Vercel Project Settings:
+
+```txt
+GEMINI_API_KEY=...
+DEMO_PASSWORD=...
+```
+
 4. Deploy.
 
 Never commit `.env.local`; it is intentionally ignored by git.
