@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Chat from "@/components/Chat";
-import "./globals.css";
 
 export const metadata: Metadata = {
   title: "AI Sales Qualifier",
